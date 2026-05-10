@@ -1,0 +1,943 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kisah Cinta Kita ❤️</title>
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#f43f5e" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Kenangan Cinta" />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>" />
+    <link
+      rel="apple-touch-icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f43f5e'/><text y='.85em' x='5' font-size='80'>❤️</text></svg>"
+    />
+
+    <link rel="manifest" id="pwa-manifest" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <script>
+      const manifest = {
+        name: "Kisah Cinta Kita",
+        short_name: "CintaKita",
+        start_url: window.location.href,
+        display: "standalone",
+        background_color: "#fff1f2",
+        theme_color: "#f43f5e",
+        description: "Website penyimpan kenangan cinta abadi.",
+        icons: [
+          {
+            src: "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23f43f5e'/><text y='.85em' x='5' font-size='80'>❤️</text></svg>",
+            sizes: "192x192",
+            type: "image/svg+xml",
+            purpose: "any maskable",
+          },
+        ],
+      };
+      const stringManifest = JSON.stringify(manifest);
+      const blob = new Blob([stringManifest], { type: "application/json" });
+      document.getElementById("pwa-manifest").setAttribute("href", URL.createObjectURL(blob));
+
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              romantic: ['"Dancing Script"', "cursive"],
+              body: ['"Poppins"', "sans-serif"],
+              display: ['"Playfair Display"', "serif"],
+            },
+            colors: {
+              "love-pink": "#f43f5e",
+              "love-dark": "#be123c",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      body {
+        background-color: #fffafb;
+        background-image: radial-gradient(#fecdd3 0.5px, transparent 0.5px);
+        background-size: 30px 30px;
+        overflow-x: hidden;
+        cursor:
+          url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgZmlsbD0icmVkIiBjbGFzcz0iYmkgYmktaGVhcnQtZmlsbCIgdmlld0JveD0iMCAwIDE2IDE2Ij4KICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik04IDEuMzE0QzEyLjQzOC0zLjI0OCAyMy41MzQgNC43MzUgOCAxNlwtNy41MzQtMTEuMjY1Yy00LjY2LTcuMDcgNS41NjMtMTIuMjY4IDgtMTIuMjY4eiIvPgo8L3N2Zz4="),
+          auto;
+      }
+      .polaroid {
+        background: white;
+        padding: 12px 12px 24px 12px;
+        box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid #fff1f2;
+        cursor: pointer;
+      }
+      .polaroid:hover {
+        transform: translateY(-12px) scale(1.02) rotate(2deg);
+        box-shadow: 0 25px 30px -10px rgba(244, 63, 94, 0.2);
+        z-index: 10;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(15px);
+        -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+      }
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+      @keyframes floating {
+        0% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+        100% {
+          transform: translateY(0px);
+        }
+      }
+      .loader {
+        border: 3px solid #f3f3f3;
+        border-top: 3px solid #f43f5e;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      .gallery-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 1.5rem;
+      }
+      @media (min-width: 640px) {
+        .gallery-container {
+          grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+          gap: 2rem;
+        }
+      }
+
+      .filter-tab {
+        transition: all 0.3s ease;
+        white-space: nowrap;
+      }
+      .filter-tab.active {
+        background-color: #f43f5e;
+        color: white;
+        box-shadow: 0 10px 15px -3px rgba(244, 63, 94, 0.3);
+      }
+
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      .petal {
+        position: fixed;
+        top: -10%;
+        z-index: 99;
+        user-select: none;
+        pointer-events: none;
+        animation-name: fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      @keyframes fall {
+        0% {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(110vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      /* Envelope Styles */
+      .envelope-wrapper {
+        position: relative;
+        width: 280px;
+        height: 180px;
+        background: #f43f5e;
+        margin: 50px auto;
+        cursor: pointer;
+        transition: transform 0.5s;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+      .envelope-wrapper:hover {
+        transform: scale(1.05);
+      }
+      .envelope-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 140px solid transparent;
+        border-right: 140px solid transparent;
+        border-top: 100px solid #fb7185;
+        z-index: 4;
+        transition:
+          transform 0.5s,
+          z-index 0.5s;
+        transform-origin: top;
+      }
+      .envelope-wrapper.open .envelope-top {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+      .envelope-front {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        border-left: 140px solid #f43f5e;
+        border-right: 140px solid #f43f5e;
+        border-bottom: 90px solid #e11d48;
+        z-index: 3;
+      }
+      .envelope-side {
+        position: absolute;
+        bottom: 0;
+        width: 0;
+        height: 0;
+        border-top: 90px solid transparent;
+        border-bottom: 90px solid transparent;
+        z-index: 2;
+      }
+      .side-left {
+        left: 0;
+        border-left: 140px solid #f43f5e;
+      }
+      .side-right {
+        right: 0;
+        border-right: 140px solid #f43f5e;
+      }
+
+      .letter {
+        position: absolute;
+        bottom: 10px;
+        left: 10%;
+        width: 80%;
+        height: 80%;
+        background: white;
+        z-index: 1;
+        padding: 15px;
+        transition: transform 0.5s;
+        overflow: hidden;
+        border-radius: 4px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
+      .envelope-wrapper.open .letter {
+        transform: translateY(-80px);
+      }
+
+      .letter-content {
+        font-family: "Dancing Script", cursive;
+        font-size: 13px;
+        line-height: 1.3;
+        color: #444;
+        display: -webkit-box;
+        -webkit-line-clamp: 4;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+
+      #photoModal.active {
+        display: flex;
+        animation: fadeIn 0.3s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      .btn-download-stable {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 1rem;
+        background-color: #fff1f2;
+        color: #f43f5e;
+        font-weight: 700;
+        font-size: 0.75rem;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+      }
+      .btn-download-stable:hover {
+        background-color: #f43f5e;
+        color: white;
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(244, 63, 94, 0.2);
+      }
+
+      .modal-content-container {
+        width: 100%;
+        max-width: 1000px;
+        max-height: 90vh;
+        background: white;
+        border-radius: 2rem;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      }
+      @media (min-width: 768px) {
+        .modal-content-container {
+          flex-direction: row;
+        }
+      }
+
+      .random-quote {
+        animation: quoteFade 2s ease-in-out;
+      }
+      @keyframes quoteFade {
+        from {
+          opacity: 0;
+          transform: translateY(10px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .mouse-heart {
+        position: fixed;
+        pointer-events: none;
+        z-index: 9999;
+        animation: heartFadeUp 1s ease-out forwards;
+      }
+      @keyframes heartFadeUp {
+        0% {
+          opacity: 1;
+          transform: translate(-50%, -50%) scale(1);
+        }
+        100% {
+          opacity: 0;
+          transform: translate(-50%, -150%) scale(0.5);
+        }
+      }
+    </style>
+  </head>
+  <body class="font-body text-gray-800 min-h-screen pb-10">
+    <div id="petals-container"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="navbar">
+      <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-love-pink rounded-full flex items-center justify-center shadow-lg shadow-rose-200">
+            <span class="text-white text-lg">❤️</span>
+          </div>
+          <h1 class="font-romantic text-2xl text-love-pink font-bold hidden sm:block">Kisah Abadi</h1>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="#letter-section" class="text-love-pink hover:text-love-dark text-xs font-bold mr-4 hidden md:block">Surat Cinta</a>
+          <a href="#upload" class="bg-love-pink text-white px-6 py-2.5 rounded-2xl hover:bg-love-dark transition-all text-xs font-bold shadow-lg shadow-rose-200 active:scale-95">
+            <i class="fa-solid fa-plus mr-2"></i>Tambah Momen
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex flex-col items-center justify-center pt-20 px-6 overflow-hidden">
+      <div class="absolute top-20 left-10 text-4xl opacity-20 floating" style="animation-delay: 0s">💖</div>
+      <div class="absolute bottom-40 right-10 text-4xl opacity-20 floating" style="animation-delay: 1s">✨</div>
+      <div class="absolute top-1/2 left-1/4 text-2xl opacity-10 floating" style="animation-delay: 1.5s">🌸</div>
+
+      <div class="text-center z-10 max-w-3xl">
+        <span class="bg-rose-100 text-love-pink px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest mb-6 inline-block">Perjalanan Cinta Kita</span>
+        <h2 class="font-display text-5xl md:text-7xl text-love-dark mb-4 leading-tight">Keajaiban Kecil <br /><span class="font-romantic italic text-love-pink">Dalam Setiap Detik</span></h2>
+
+        <p id="heroQuote" class="random-quote font-romantic text-xl md:text-2xl text-rose-400 mb-10 min-h-[3rem] px-4 italic">"Mencintaimu adalah hal terindah yang pernah terjadi."</p>
+
+        <div id="timer" class="glass rounded-[2rem] p-8 md:p-10 shadow-2xl border border-white mx-auto hover:scale-[1.02] transition-transform duration-500">
+          <div class="grid grid-cols-3 md:grid-cols-6 gap-6 md:gap-8">
+            <div class="flex flex-col">
+              <span id="t-years" class="text-3xl md:text-5xl font-bold text-love-dark">0</span>
+              <span class="text-[10px] uppercase font-bold text-rose-400 mt-1 tracking-wider">Tahun</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="t-months" class="text-3xl md:text-5xl font-bold text-love-dark">0</span>
+              <span class="text-[10px] uppercase font-bold text-rose-400 mt-1 tracking-wider">Bulan</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="t-days" class="text-3xl md:text-5xl font-bold text-love-dark">0</span>
+              <span class="text-[10px] uppercase font-bold text-rose-400 mt-1 tracking-wider">Hari</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="t-hours" class="text-3xl md:text-5xl font-bold text-love-dark">0</span>
+              <span class="text-[10px] uppercase font-bold text-rose-400 mt-1 tracking-wider">Jam</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="t-minutes" class="text-3xl md:text-5xl font-bold text-love-dark">0</span>
+              <span class="text-[10px] uppercase font-bold text-rose-400 mt-1 tracking-wider">Menit</span>
+            </div>
+            <div class="flex flex-col">
+              <span id="t-seconds" class="text-3xl md:text-5xl font-bold text-love-dark">0</span>
+              <span class="text-[10px] uppercase font-bold text-rose-400 mt-1 tracking-wider">Detik</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#gallery" class="mt-12 inline-block animate-bounce text-love-pink text-2xl">
+          <i class="fa-solid fa-chevron-down"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="max-w-7xl mx-auto px-6 py-20">
+      <div class="text-center mb-12">
+        <h3 class="font-display text-4xl md:text-5xl text-love-dark mb-3">Galeri Kenangan</h3>
+        <p class="text-gray-400 text-sm md:text-base italic max-w-xl mx-auto">Setiap foto bercerita tentang tawa, perjalanan, dan cinta yang kita bangun bersama.</p>
+        <div class="w-24 h-1 bg-love-pink/20 rounded-full mx-auto mt-6"></div>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto pb-10 no-scrollbar scroll-smooth justify-start md:justify-center" id="categoryFilter">
+        <div class="animate-pulse flex gap-2">
+          <div class="h-10 w-32 bg-gray-100 rounded-2xl"></div>
+          <div class="h-10 w-32 bg-gray-100 rounded-2xl"></div>
+        </div>
+      </div>
+
+      <div id="galleryGrid" class="gallery-container">
+        <div class="col-span-full py-20 text-center">
+          <div class="loader mx-auto mb-6"></div>
+          <p class="text-gray-400 font-medium italic">Membuka album kenangan...</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter-section" class="max-w-4xl mx-auto px-6 py-20 bg-rose-50/30 rounded-[3rem] my-10 border border-white">
+      <div class="text-center mb-12">
+        <h3 class="font-display text-4xl text-love-dark mb-2">Surat Untukmu</h3>
+        <div id="letterBadge" class="inline-block bg-rose-200 text-love-pink px-3 py-1 rounded-full text-[9px] font-bold uppercase mb-4 tracking-tighter">Surat #1</div>
+        <p class="text-rose-400 text-xs font-bold uppercase tracking-widest block">Ketuk amplop untuk membaca</p>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <div class="envelope-wrapper" id="envelope" onclick="toggleLetter()">
+          <div class="envelope-top"></div>
+          <div class="envelope-side side-left"></div>
+          <div class="envelope-side side-right"></div>
+          <div class="envelope-front"></div>
+          <div class="letter">
+            <div class="letter-content" id="envelopePreview">
+              <!-- Preview singkat isi pesan -->
+            </div>
+          </div>
+          <!-- Heart Seal -->
+          <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-10 text-white drop-shadow-md text-2xl scale-110" id="heart-seal">❤️</div>
+        </div>
+
+        <div id="fullLetterContent" class="hidden mt-10 p-10 glass rounded-[2rem] text-center max-w-lg shadow-xl border border-white animate-fadeIn">
+          <p id="mainLetterText" class="font-romantic text-2xl text-love-dark leading-relaxed">
+            <!-- Isi pesan utama -->
+          </p>
+          <div class="mt-6 pt-6 border-t border-rose-100 italic text-rose-400 text-sm">— Pesan ini spesial untukmu hari ini.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Photo Modal -->
+    <div id="photoModal" class="fixed inset-0 z-[200] hidden items-center justify-center p-4 bg-black/95 backdrop-blur-md">
+      <button id="closeModal" class="absolute top-6 right-6 text-white text-3xl hover:scale-125 transition-transform z-[210]">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-content-container">
+        <div class="flex-grow bg-neutral-900 flex items-center justify-center overflow-hidden relative">
+          <img id="modalImg" src="" class="w-full h-full object-contain" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none"></div>
+        </div>
+
+        <div class="w-full md:w-[350px] bg-white p-8 md:p-10 flex flex-col">
+          <div class="mb-6">
+            <div id="modalFolder" class="inline-block bg-rose-100 text-love-pink px-4 py-1.5 rounded-full text-[10px] font-bold uppercase mb-4 w-fit tracking-widest">Folder</div>
+            <h4 id="modalMessage" class="font-romantic text-3xl text-love-dark leading-relaxed italic">"..."</h4>
+          </div>
+
+          <div class="mt-auto pt-6 border-t border-rose-50 flex flex-col gap-4">
+            <div>
+              <p class="text-[9px] text-gray-300 font-bold uppercase tracking-[0.2em] mb-1">Diabadikan pada</p>
+              <p id="modalDate" class="text-xs text-gray-500 font-medium">Tanggal</p>
+            </div>
+            <button id="modalDownload" class="btn-download-stable w-full justify-center">
+              <i class="fa-solid fa-download"></i>
+              <span>Unduh Kenangan</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Upload Section -->
+    <section id="upload" class="max-w-4xl mx-auto px-6 py-20">
+      <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col md:flex-row border border-rose-100">
+        <div class="bg-gradient-to-br from-love-pink to-rose-500 p-10 md:w-2/5 flex flex-col justify-center text-white">
+          <h3 class="font-display text-3xl mb-4">Momen Baru?</h3>
+          <p class="text-rose-100 text-sm leading-relaxed mb-6">Foto akan otomatis masuk ke folder bulan dan tahun saat ini.</p>
+          <div class="bg-white/10 p-4 rounded-2xl border border-white/20">
+            <p class="text-[10px] font-bold uppercase tracking-widest opacity-60 mb-1">Status Folder</p>
+            <p id="currentFolderInfo" class="text-sm font-bold">---</p>
+          </div>
+        </div>
+
+        <div class="p-8 md:p-12 md:w-3/5">
+          <form id="uploadForm" class="space-y-6">
+            <input type="file" id="imageInput" accept="image/*" class="hidden" />
+            <label
+              for="imageInput"
+              class="group relative block w-full h-44 border-2 border-dashed border-rose-200 rounded-[2.5rem] flex flex-col items-center justify-center cursor-pointer bg-rose-50/20 hover:bg-rose-50 transition-all overflow-hidden"
+            >
+              <div id="previewContainer" class="hidden absolute inset-0 p-2">
+                <img id="imgPreview" src="#" class="w-full h-full object-cover rounded-[2rem] shadow-md" />
+              </div>
+              <div id="uploadPrompt" class="flex flex-col items-center text-center px-4">
+                <div class="w-14 h-14 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-3 text-love-pink group-hover:scale-110 transition">
+                  <i class="fa-solid fa-cloud-arrow-up text-2xl"></i>
+                </div>
+                <p class="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Pilih Foto Kenangan</p>
+              </div>
+            </label>
+
+            <div class="space-y-2">
+              <label class="text-[10px] font-bold text-gray-400 uppercase tracking-widest ml-1">Pesan Manis</label>
+              <textarea
+                id="messageInput"
+                placeholder="Ceritakan sedikit tentang momen ini..."
+                class="w-full p-5 rounded-[1.5rem] bg-gray-50 border-none text-sm focus:outline-none focus:ring-2 focus:ring-rose-200 transition resize-none"
+                rows="3"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              id="submitBtn"
+              class="w-full bg-love-pink text-white py-4 rounded-2xl font-bold shadow-xl shadow-rose-100 hover:bg-love-dark transition-all active:scale-95 flex items-center justify-center gap-3"
+            >
+              <i class="fa-solid fa-heart"></i>
+              <span>Simpan Memori</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="text-center py-16 border-t border-rose-50">
+      <p class="text-[10px] text-gray-400 uppercase tracking-[0.4em] font-bold">Selamanya Berdua ❤️</p>
+    </footer>
+
+    <script>
+      const START_DATE = new Date(2026, 4, 10, 11, 57, 0);
+      const GAS_URL = "https://script.google.com/macros/s/AKfycbwTAjAi3IlyIVQ9OqzXJ1u7Aj4rFCdSOPR47owsWHeBTvtsWPbrusQFkTHVvzyMz72v/exec";
+
+      const ROMANTIC_QUOTES = [
+        "Mencintaimu adalah hal terindah yang pernah terjadi.",
+        "Setiap detik bersamamu adalah sebuah anugerah.",
+        "Kamu adalah rumah tempat hatiku selalu ingin pulang.",
+        "Cintaku padamu tidak memiliki batas waktu dan ruang.",
+        "Kamu adalah pelangi setelah hujan di hidupku.",
+        "Masa depan tidak menakutkan selama aku bersamamu.",
+        "Setiap cerita cinta itu indah, tapi cerita kita adalah favoritku.",
+      ];
+
+      // Daftar 100 Pesan Cinta (Dipendekkan sebagai contoh, aslinya bisa diisi full)
+      const LOVE_MESSAGES = [
+        "Sayang, terima kasih sudah menjadi bagian terindah dalam hidupku.",
+        "Aku bersyukur setiap hari karena memilikimu di sisiku.",
+        "Senyummu adalah pemandangan favoritku selamanya.",
+        "Jarak mungkin ada, tapi hati kita akan selalu berpautan.",
+        "Kamu adalah jawaban dari doa-doa yang aku langitkan.",
+        "Mencintaimu adalah keputusan paling tepat yang pernah aku buat.",
+        "Duniaku terasa jauh lebih cerah sejak ada kamu.",
+        "Aku janji akan selalu menjagamu, sesulit apa pun keadaannya.",
+        "Kamu tidak hanya sekadar pasangan, kamu adalah segalanya bagiku.",
+        "Setiap percakapan denganmu adalah musik bagi jiwaku.",
+        "Tanganmu adalah tempat paling nyaman untuk digenggam.",
+        "Pelukanmu adalah obat terbaik untuk hari-hari lelahku.",
+        "Kamu membuatku ingin menjadi orang yang lebih baik setiap hari.",
+        "Kisah kita mungkin belum sempurna, tapi ini adalah kisah favoritku.",
+        "Jangan pernah ragu, cintaku untukmu akan selalu utuh.",
+        "Kamu adalah keajaiban yang nyata dalam hidupku.",
+        "Terima kasih telah sabar menghadapiku selama ini.",
+        "Aku suka caramu tertawa, itu menular ke hatiku.",
+        "Bersamamu, waktu rasanya berhenti dan aku hanya ingin selamanya.",
+        "Kamu adalah alasan aku berani bermimpi lebih tinggi.",
+        "Jaga kesehatan ya, aku ingin menua bersamamu.",
+        "Setiap kenangan yang kita buat adalah harta karun bagiku.",
+        "Kamu adalah pelangi di tengah badai hidupku.",
+        "Hanya melihat namamu di ponsel saja sudah membuatku tersenyum.",
+        "Terima kasih sudah memilihku di antara jutaan orang lainnya.",
+        "Cintaku kepadamu bertumbuh setiap kali kita berbicara.",
+        "Kamu adalah rumah, tempat hatiku selalu ingin kembali.",
+        "Aku bangga memilikimu sebagai pasanganku.",
+        "Kehadiranmu mengubah segalanya menjadi lebih bermakna.",
+        "Hati ini milikmu, sekarang dan selamanya.",
+        "Kamu adalah bintang yang paling terang di langitku.",
+        "Dukunganmu adalah kekuatanku untuk melangkah maju.",
+        "Setiap tantangan terasa ringan kalau ada kamu di sampingku.",
+        "Kamu adalah kado terindah dari semesta untukku.",
+        "Aku akan selalu ada untuk mendengarkan ceritamu.",
+        "Jangan lupa, ada aku yang selalu merindukanmu di sini.",
+        "Kamu membuat duniaku terasa lengkap dan sempurna.",
+        "Setiap inci darimu adalah karya seni yang aku kagumi.",
+        "Terima kasih sudah mencintaiku dengan apa adanya.",
+        "Kamu adalah matahari yang menghangatkan hari-hariku.",
+        "Aku ingin membuatmu bahagia sebanyak kamu membahagiakanku.",
+        "Cinta itu sederhana, selama itu bersamamu.",
+        "Kamu adalah alasan di balik setiap semangatku pagi ini.",
+        "Tatapanku hanya tertuju padamu, meski di keramaian.",
+        "Kamu adalah detak di dalam jantungku.",
+        "Aku rindu tawamu, cepatlah kembali ke pelukanku.",
+        "Bahagiaku itu simpel: melihatmu tersenyum dengan tulus.",
+        "Aku akan menjadi pendengar terbaik untuk setiap keluh kesahmu.",
+        "Dunia ini luas, tapi hatiku hanya cukup untuk kamu.",
+        "Kamu adalah anugerah yang tak akan pernah aku sia-siakan.",
+        "Tetaplah bersamaku, kita hadapi dunia ini berdua.",
+        "Mencintaimu terasa seperti pulang ke rumah.",
+        "Kamu adalah keindahan yang tak terlukiskan oleh kata-kata.",
+        "Setiap detik bersamamu adalah momen yang sangat berharga.",
+        "Aku tak butuh banyak hal, aku hanya butuh kamu.",
+        "Kamu adalah pelengkap dari segala kekuranganku.",
+        "Terima kasih telah menjadi teman hidup yang luar biasa.",
+        "Hatiku berdebar setiap kali kita akan bertemu.",
+        "Aku akan selalu memperjuangkan kebahagiaan kita.",
+        "Kamu adalah satu-satunya orang yang aku inginkan di masa depanku.",
+        "Cintamu memberiku alasan untuk tetap kuat.",
+        "Kamu adalah melodi indah dalam sunyinya malamku.",
+        "Terima kasih sudah membuatku merasa sangat dicintai.",
+        "Aku ingin menghabiskan ribuan senja lagi bersamamu.",
+        "Apapun yang terjadi, genggam tanganku erat-erat ya.",
+        "Kamu adalah semangatku saat aku merasa lelah.",
+        "Setiap doaku selalu terselip namamu di dalamnya.",
+        "Kamu adalah warna di dalam kanvas hidupku yang pucat.",
+        "Terima kasih telah mempercayaiku sebagai pelindungmu.",
+        "Aku mencintaimu lebih dari kata-kata yang bisa aku ucapkan.",
+        "Kamu adalah oasis di tengah padang pasir hidupku.",
+        "Hanya kamu yang bisa membuatku tertawa saat aku sedih.",
+        "Aku ingin kita terus bertumbuh bersama selamanya.",
+        "Kamu adalah inspirasiku dalam setiap hal yang aku kerjakan.",
+        "Genggaman tanganmu membuatku merasa aman dari dunia.",
+        "Terima kasih sudah menjadi sandaran yang kuat bagiku.",
+        "Aku tak pernah bosan memperhatikan setiap detail wajahmu.",
+        "Kamu adalah alasan aku percaya pada cinta sejati.",
+        "Semesta sungguh baik karena telah mempertemukan kita.",
+        "Aku mencintai segala kekurangan dan kelebihanmu.",
+        "Kamu adalah impian yang menjadi kenyataan.",
+        "Terima kasih sudah mengisi hari-hariku dengan tawa.",
+        "Aku akan selalu mendukung setiap langkah dan mimpimu.",
+        "Kamu adalah teman curhat terbaik yang pernah ada.",
+        "Mencintaimu adalah hobi favoritku setiap waktu.",
+        "Kamu membuat hidup ini terasa jauh lebih mudah dijalani.",
+        "Setiap tatap mata kita adalah percakapan tanpa suara.",
+        "Kamu adalah puisi yang tak pernah habis aku baca.",
+        "Terima kasih telah menjadi alasan di balik kebahagiaanku.",
+        "Aku berjanji tidak akan pernah menyerah pada hubungan kita.",
+        "Kamu adalah bagian terbaik dari setiap hari-hariku.",
+        "Cintaku padamu tidak akan pernah pudar oleh waktu.",
+        "Kamu adalah malaikat tanpa sayap di dalam hidupku.",
+        "Aku rindu setiap momen kecil yang kita lalui bersama.",
+        "Terima kasih telah bersabar dengan segala kekuranganku.",
+        "Kamu adalah alasan aku ingin berumur panjang.",
+        "Aku ingin terus menjadi alasan di balik senyumanmu.",
+        "Kamu adalah segalanya, dulu, sekarang, dan selamanya.",
+        "Mencintaimu adalah keajaiban terbesar bagiku.",
+        "Terima kasih untuk 100 alasan dan lebih untuk tetap bersamamu.",
+      ];
+
+      let allMemories = [];
+      const monthNames = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+
+      // Logic Pesan Berurutan
+      function initLoveLetter() {
+        let lastIndex = localStorage.getItem("lastLoveLetterIndex");
+
+        // Jika belum ada, mulai dari 0. Jika sudah ada, tambah 1
+        let currentIndex = lastIndex === null ? 0 : (parseInt(lastIndex) + 1) % LOVE_MESSAGES.length;
+
+        // Simpan indeks baru
+        localStorage.setItem("lastLoveLetterIndex", currentIndex);
+
+        const message = LOVE_MESSAGES[currentIndex];
+        const badge = document.getElementById("letterBadge");
+        const preview = document.getElementById("envelopePreview");
+        const fullText = document.getElementById("mainLetterText");
+
+        badge.innerText = `Surat #${currentIndex + 1}`;
+        preview.innerText = `Sayangku...\n${message}`;
+        fullText.innerText = `"${message}"`;
+      }
+
+      // Toggle Love Letter
+      function toggleLetter() {
+        const env = document.getElementById("envelope");
+        const seal = document.getElementById("heart-seal");
+        const content = document.getElementById("fullLetterContent");
+
+        env.classList.toggle("open");
+        if (env.classList.contains("open")) {
+          seal.style.opacity = "0";
+          setTimeout(() => {
+            content.classList.remove("hidden");
+          }, 500);
+        } else {
+          seal.style.opacity = "1";
+          content.classList.add("hidden");
+        }
+      }
+
+      // Modal Logic
+      const photoModal = document.getElementById("photoModal");
+      const modalImg = document.getElementById("modalImg");
+      const modalMessage = document.getElementById("modalMessage");
+      const modalFolder = document.getElementById("modalFolder");
+      const modalDate = document.getElementById("modalDate");
+      const closeModal = document.getElementById("closeModal");
+      const modalDownload = document.getElementById("modalDownload");
+
+      function openPhotoDetail(item) {
+        modalImg.src = item.image;
+        modalMessage.innerText = item.message || "Tanpa kata, namun penuh makna.";
+        modalFolder.innerText = item.folder;
+        const d = new Date(item.timestamp);
+        modalDate.innerText = d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        modalDownload.onclick = () => downloadImage(item.image, `Momen-${item.folder}.png`);
+        photoModal.classList.add("active");
+        photoModal.classList.remove("hidden");
+        document.body.style.overflow = "hidden";
+      }
+
+      closeModal.onclick = () => {
+        photoModal.classList.remove("active");
+        photoModal.classList.add("hidden");
+        document.body.style.overflow = "auto";
+      };
+
+      photoModal.onclick = (e) => {
+        if (e.target === photoModal) closeModal.onclick();
+      };
+
+      // Mouse Trail Hearts
+      document.addEventListener("mousemove", (e) => {
+        if (Math.random() > 0.1) return;
+        const heart = document.createElement("div");
+        heart.className = "mouse-heart";
+        heart.innerHTML = ["❤️", "💖", "✨", "🌸"][Math.floor(Math.random() * 4)];
+        heart.style.left = e.clientX + "px";
+        heart.style.top = e.clientY + "px";
+        heart.style.fontSize = Math.random() * 10 + 10 + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1000);
+      });
+
+      // Falling Petals
+      function createPetal() {
+        const container = document.getElementById("petals-container");
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        const size = Math.random() * 15 + 10;
+        petal.innerText = ["🌸", "💖", "✨", "🤍"][Math.floor(Math.random() * 4)];
+        petal.style.fontSize = size + "px";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = Math.random() * 5 + 5 + "s";
+        petal.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(petal);
+        setTimeout(() => petal.remove(), 10000);
+      }
+      setInterval(createPetal, 1200);
+
+      // Timer
+      function updateTimer() {
+        const now = new Date();
+        let years = now.getFullYear() - START_DATE.getFullYear();
+        let months = now.getMonth() - START_DATE.getMonth();
+        let days = now.getDate() - START_DATE.getDate();
+        let hours = now.getHours() - START_DATE.getHours();
+        let minutes = now.getMinutes() - START_DATE.getMinutes();
+        let seconds = now.getSeconds() - START_DATE.getSeconds();
+
+        if (seconds < 0) {
+          seconds += 60;
+          minutes--;
+        }
+        if (minutes < 0) {
+          minutes += 60;
+          hours--;
+        }
+        if (hours < 0) {
+          hours += 24;
+          days--;
+        }
+        if (days < 0) {
+          const lastMonth = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          days += lastMonth;
+          months--;
+        }
+        if (months < 0) {
+          months += 12;
+          years--;
+        }
+
+        document.getElementById("t-years").innerText = Math.max(0, years);
+        document.getElementById("t-months").innerText = Math.max(0, months);
+        document.getElementById("t-days").innerText = Math.max(0, days);
+        document.getElementById("t-hours").innerText = Math.max(0, hours);
+        document.getElementById("t-minutes").innerText = Math.max(0, minutes);
+        document.getElementById("t-seconds").innerText = Math.max(0, seconds);
+      }
+      setInterval(updateTimer, 1000);
+
+      // Random Quote Logic (Untuk Hero Section)
+      function setRandomQuote() {
+        const quoteEl = document.getElementById("heroQuote");
+        const randomIndex = Math.floor(Math.random() * ROMANTIC_QUOTES.length);
+        quoteEl.innerText = `"${ROMANTIC_QUOTES[randomIndex]}"`;
+      }
+
+      // Gallery & Filters
+      async function loadGallery() {
+        const grid = document.getElementById("galleryGrid");
+        try {
+          const res = await fetch(GAS_URL + "?t=" + Date.now());
+          allMemories = await res.json();
+          allMemories.forEach((item) => {
+            const d = new Date(item.timestamp);
+            item.folder = `${monthNames[d.getMonth()]} ${d.getFullYear()}`;
+          });
+          updateFolderFilter();
+          filterGallery("Semua");
+        } catch (e) {
+          grid.innerHTML = '<div class="col-span-full text-center py-20 text-rose-300 italic">Gagal menjangkau album...</div>';
+        }
+      }
+
+      function updateFolderFilter() {
+        const filterArea = document.getElementById("categoryFilter");
+        const folders = [...new Set(allMemories.map((m) => m.folder))].sort((a, b) => b.localeCompare(a));
+        let html = `<button onclick="filterGallery('Semua')" class="filter-tab active glass px-6 py-2.5 rounded-2xl text-xs font-bold text-love-dark hover:bg-rose-50 border border-rose-100 flex items-center gap-2">Semua</button>`;
+        folders.forEach((f) => {
+          html += `<button onclick="filterGallery('${f}')" class="filter-tab glass px-6 py-2.5 rounded-2xl text-xs font-bold text-love-dark hover:bg-rose-50 border border-rose-100 flex items-center gap-2">${f}</button>`;
+        });
+        filterArea.innerHTML = html;
+      }
+
+      function filterGallery(folder) {
+        document.querySelectorAll(".filter-tab").forEach((t) => t.classList.toggle("active", t.innerText.includes(folder)));
+        renderMemories(folder === "Semua" ? allMemories : allMemories.filter((m) => m.folder === folder));
+      }
+
+      function renderMemories(memories) {
+        const grid = document.getElementById("galleryGrid");
+        grid.innerHTML = memories.length
+          ? memories
+              .map(
+                (item, index) => `
+                <div class="polaroid opacity-0 translate-y-8" style="animation: fadeInUp 0.5s forwards; animation-delay: ${index * 0.05}s" onclick='openPhotoDetail(${JSON.stringify(item).replace(/'/g, "&apos;")})'>
+                    <div class="relative overflow-hidden rounded-xl mb-4 group/img">
+                        <img src="${item.image}" class="w-full aspect-[4/5] object-cover transition-transform duration-1000 group-hover/img:scale-110">
+                    </div>
+                    <p class="font-romantic text-xl text-love-dark mb-1 truncate">${item.message || "Momen Indah"}</p>
+                    <p class="text-[9px] text-gray-400 font-bold uppercase tracking-widest">${new Date(item.timestamp).toLocaleDateString("id-ID")}</p>
+                </div>
+            `,
+              )
+              .join("")
+          : '<div class="col-span-full py-20 text-center text-gray-400 italic">Belum ada kenangan.</div>';
+      }
+
+      // Upload Logic
+      const imgInput = document.getElementById("imageInput");
+      imgInput.onchange = function () {
+        if (this.files[0]) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            document.getElementById("imgPreview").src = e.target.result;
+            document.getElementById("previewContainer").classList.remove("hidden");
+            document.getElementById("uploadPrompt").classList.add("hidden");
+          };
+          reader.readAsDataURL(this.files[0]);
+        }
+      };
+
+      document.getElementById("uploadForm").onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        const file = imgInput.files[0];
+        if (!file) return;
+
+        btn.disabled = true;
+        btn.innerHTML = '<div class="loader w-5 h-5 !border-white/30 !border-t-white"></div>';
+
+        const reader = new FileReader();
+        reader.onload = async (ev) => {
+          try {
+            await fetch(GAS_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "add", image: ev.target.result, message: document.getElementById("messageInput").value }),
+              mode: "no-cors",
+            });
+            document.getElementById("uploadForm").reset();
+            document.getElementById("previewContainer").classList.add("hidden");
+            document.getElementById("uploadPrompt").classList.remove("hidden");
+            loadGallery();
+          } finally {
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fa-solid fa-heart"></i><span>Simpan Memori</span>';
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+
+      function downloadImage(url, filename) {
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        a.click();
+      }
+
+      window.onload = () => {
+        loadGallery();
+        setRandomQuote();
+        initLoveLetter(); // Inisialisasi surat berurutan
+        document.getElementById("currentFolderInfo").innerText = `📁 Album ${monthNames[new Date().getMonth()]} ${new Date().getFullYear()}`;
+      };
+
+      const style = document.createElement("style");
+      style.textContent = `@keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } .animate-fadeIn { animation: fadeIn 0.8s ease forwards; }`;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
